@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — Relay for Jira | Reynders Labs</title>
+  <style>
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #172B4D; background: #F4F5F7; line-height: 1.65; }
+    .wrap { max-width: 820px; margin: 2rem auto; background: #fff; padding: 2rem 2.25rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(9,30,66,0.08); }
+    h1, h2 { color: #0B1F4B; }
+    code { background: #EBECF0; padding: 0.15rem 0.35rem; border-radius: 4px; }
+    a { color: #0052CC; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="relay.html">&larr; Back to Relay Documentation</a></p>
+    <h1>Privacy Policy — Relay for Jira</h1>
+    <p><strong>Effective date:</strong> December 17, 2026<br />
+    <strong>Publisher:</strong> Ruben Reynders (Belgium) / Reynders Labs<br />
+    <strong>Privacy &amp; Security Contact:</strong> <a href="mailto:reynderslabs@gmail.com">reynderslabs@gmail.com</a></p>
+
+    <h2>1. Zero External Egress</h2>
+    <p>Relay — Out of Office &amp; Delegation for Jira runs 100% on <strong>Atlassian Forge</strong>. All Out of Office rules, counters, cooldown markers, and audit logs remain inside your site's Atlassian Forge Key-Value Storage (KVS). Zero Jira data is sent to external servers, and zero End-User Data is written to application logs.</p>
+
+    <h2>2. Data Stored, Transient Processing &amp; Visibility</h2>
+    <ul>
+      <li><strong>Out of Office rules:</strong> Scope (global or project key), start/end dates &amp; hours, IANA timezone, optional private note, notice template, behavior flags, and Atlassian <code>accountId</code> identifiers for owner, covers, and creator/updater. OOO date windows and cover assignments are visible to users with browse access to the relevant project(s); optional private notes are strictly restricted to the rule owner and authorized administrators, never displayed on the Issue Panel, and blocked from comment templates. Do not store sensitive health or medical information in private notes.</li>
+      <li><strong>Transient comment-body inspection:</strong> When <code>@mention</code> auto-replies are enabled on the site, Relay transiently inspects comment payloads (and fetches canonical v3 ADF via <code>GET /rest/api/3/issue/{key}/comment/{id}</code> when needed) solely to detect mentioned <code>accountId</code> values in memory. Comment text is never stored or logged.</li>
+      <li><strong>App-posted comments (<code>asApp()</code>):</strong> Automated notices are posted under the app identity with the JSM internal-note property (<code>sd.public.comment: { internal: true }</code>) enabled by default. On non-JSM projects (such as Jira Software), issue comments remain visible to users with project browse access.</li>
+      <li><strong>Transient assignability verification (<code>read:jira-user</code>):</strong> Relay queries <code>/rest/api/3/user/assignable/search</code> solely to verify cover assignability in a project. No user display names, emails, or avatars are stored in Forge KVS.</li>
+      <li><strong>Delegation audit logs (90-day TTL):</strong> Timestamp, project key, issue key, trigger, action, and <code>from</code>/<code>to</code> <code>accountId</code> values. Logs automatically expire after 90 days.</li>
+    </ul>
+
+    <h2>3. GDPR &amp; Personal Data Reporting</h2>
+    <p>Relay acts as a data processor on behalf of the Jira Cloud customer (data controller). A weekly Forge scheduled trigger polls Atlassian's Personal Data Reporting API (<code>report:personal-data</code>). Closed accounts have owned rules disabled, private notes cleared, ownership anonymized (<code>[deleted-user]</code>), closed cover IDs cleared, and audit log references scrubbed while strictly preserving original remaining 90-day TTLs.</p>
+
+    <h2>4. Deletion &amp; Contact</h2>
+    <p>Uninstalling the App revokes access immediately; Atlassian handles Forge KVS cleanup upon app removal. Contact <a href="mailto:reynderslabs@gmail.com">reynderslabs@gmail.com</a> for any privacy or security inquiry.</p>
+  </div>
+</body>
+</html>

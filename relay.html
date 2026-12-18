@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Relay — Out of Office &amp; Delegation for Jira Cloud | Reynders Labs</title>
+  <style>
+    :root { --navy: #0B1F4B; --blue: #0052CC; --mint: #36B37E; --bg: #F4F5F7; --ink: #172B4D; --muted: #5E6C84; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; }
+    header { background: linear-gradient(135deg, var(--navy), var(--blue)); color: #fff; padding: 3rem 1.5rem; }
+    .wrap { max-width: 920px; margin: 0 auto; }
+    .brand { display: flex; align-items: center; gap: 1rem; }
+    .brand img { width: 64px; height: 64px; border-radius: 14px; box-shadow: 0 6px 18px rgba(0,0,0,0.25); }
+    h1 { margin: 0; font-size: 2rem; }
+    .sub { color: #DEEBFF; margin: 0.4rem 0 0; }
+    .pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
+    .pill { background: rgba(255,255,255,0.14); color: #fff; padding: 0.3rem 0.8rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
+    .pill.green { background: var(--mint); color: #06281B; }
+    main { padding: 2rem 1.5rem 4rem; }
+    .card { background: #fff; border-radius: 12px; padding: 1.75rem; margin-bottom: 1.25rem; box-shadow: 0 2px 8px rgba(9,30,66,0.08); }
+    h2 { margin-top: 0; color: var(--navy); }
+    ul { padding-left: 1.25rem; }
+    code { background: #EBECF0; padding: 0.15rem 0.4rem; border-radius: 4px; font-size: 0.9em; }
+    footer { text-align: center; color: var(--muted); font-size: 0.9rem; padding: 2rem 1rem; }
+    a { color: var(--blue); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="brand">
+        <img src="relay-icon.png" alt="Relay Icon" />
+        <div>
+          <h1>Relay — Out of Office &amp; Delegation for Jira</h1>
+          <p class="sub">Timezone-aware Out of Office coverage, cycle-safe auto-reassignment, pre-leave handoff &amp; @mention replies — 100% Forge.</p>
+        </div>
+      </div>
+      <div class="pills">
+        <span class="pill green">Runs on Atlassian (Pure Forge)</span>
+        <span class="pill">Zero External Egress</span>
+        <span class="pill">Cycle-Safe Cover Chains</span>
+        <span class="pill">24h Human Override Protection</span>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="card">
+      <h2>Overview &amp; Documentation</h2>
+      <p>Relay prevents missed handoffs and stale tickets when Jira team members are away, running 100% inside Atlassian Forge without external servers.</p>
+      <ul>
+        <li><strong>Self-Service &amp; Admin Delegation:</strong> Configure global or per-project OOO windows in any IANA timezone; Jira and Project Admins can cover unplanned absences without exposing private notes to coworkers.</li>
+        <li><strong>Cycle-Safe Auto-Reassignment (Incoming Issues):</strong> Resolves primary and chained backup covers up to depth 5 for newly created and newly assigned issues, verifies live project assignability, respects <code>relay-keep-assignee</code> and 24h human overrides, and skips Done issues by default.</li>
+        <li><strong>Pre-Leave Open-Issue Handoff:</strong> Review and transfer your existing open assigned issues in 1 click using Dry-Run preview under your own Jira permissions before leave begins.</li>
+        <li><strong>Smart OOO Notices &amp; @Mention Replies:</strong> Posts non-spammy ADF notices (max 1 per issue per 24h) without pinging absent staff by default, with JSM internal-note protection enabled by default.</li>
+        <li><strong>Live Issue Panel &amp; 90-Day Audit Trail:</strong> See assignee OOO status on any issue, reassign in 1 click, and export audit logs to CSV.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Support, Privacy &amp; Legal</h2>
+      <ul>
+        <li><strong>Publisher:</strong> Ruben Reynders (Belgium) / Reynders Labs</li>
+        <li><strong>Support &amp; Security Contact:</strong> <a href="mailto:reynderslabs@gmail.com">reynderslabs@gmail.com</a></li>
+        <li><a href="relay-privacy.html">Privacy Policy</a></li>
+        <li><a href="relay-terms.html">Terms of Use (EULA)</a></li>
+      </ul>
+    </div>
+  </main>
+  <footer>&copy; 2026 Ruben Reynders / Reynders Labs (Belgium). Built on Atlassian Forge.</footer>
+</body>
+</html>

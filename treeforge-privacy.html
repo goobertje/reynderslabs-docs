@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — TreeForge for Confluence | Reynders Labs</title>
+  <style>
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #172B4D; background: #F4F5F7; line-height: 1.65; }
+    .wrap { max-width: 820px; margin: 2rem auto; background: #fff; padding: 2rem 2.25rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(9,30,66,0.08); }
+    h1, h2 { color: #0B1F4B; }
+    code { background: #EBECF0; padding: 0.15rem 0.35rem; border-radius: 4px; }
+    a { color: #0052CC; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="treeforge.html">&larr; Back to TreeForge Documentation</a></p>
+    <h1>Privacy Policy — TreeForge for Confluence</h1>
+    <p><strong>Effective date:</strong> December 17, 2026<br />
+    <strong>Publisher:</strong> Ruben Reynders (Belgium) / Reynders Labs<br />
+    <strong>Privacy &amp; Security Contact:</strong> <a href="mailto:reynderslabs@gmail.com">reynderslabs@gmail.com</a></p>
+
+    <h2>1. Zero External Egress &amp; 100% <code>asUser()</code></h2>
+    <p>TreeForge runs 100% on <strong>Atlassian Forge</strong>. All Confluence API requests execute strictly under the invoking user's permissions (<code>asUser()</code>). Page body ADF content is processed transiently in memory during scanning and cloning and is never persisted in Forge KVS, logged, or sent to external servers.</p>
+
+    <h2>2. Data Stored &amp; Visibility</h2>
+    <ul>
+      <li><strong>Clone jobs &amp; owner index (30-day TTL):</strong> Source/target space &amp; page IDs, titles, user-entered variable values, created page IDs (for 1-Click Rollback), and creator <code>accountId</code>. Page labels are copied transiently without being stored in KVS. Strictly private to the job creator and automatically expired after 30 days.</li>
+      <li><strong>Blueprint presets:</strong> Preset name, optional description, source space ID/key, root page ID/title, default variables, and creator <code>accountId</code>. Filtered strictly by live <code>asUser()</code> read access to both the source space and source root page.</li>
+      <li><strong>Zero profile storage:</strong> No user display names, email addresses, or avatars are persisted in Forge KVS.</li>
+    </ul>
+
+    <h2>3. GDPR &amp; Personal Data Reporting</h2>
+    <p>TreeForge polls Atlassian's Personal Data Reporting API (<code>report:personal-data</code>) weekly. Closed accounts have <code>ownerAccountId</code> and <code>createdByAccountId</code> anonymized to <code>[deleted-user]</code> (preserving remaining 30-day TTLs on clone jobs), and per-owner summary index entries are deleted immediately.</p>
+
+    <h2>4. Deletion &amp; Contact</h2>
+    <p>Uninstalling the App revokes access immediately; Atlassian handles Forge KVS cleanup upon app removal. Contact <a href="mailto:reynderslabs@gmail.com">reynderslabs@gmail.com</a> for any privacy or security inquiry.</p>
+  </div>
+</body>
+</html>

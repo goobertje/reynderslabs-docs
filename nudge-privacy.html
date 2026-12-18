@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — Nudge for Jira | Reynders Labs</title>
+  <style>
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #172B4D; background: #F4F5F7; line-height: 1.65; }
+    .wrap { max-width: 820px; margin: 2rem auto; background: #fff; padding: 2rem 2.25rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(9,30,66,0.08); }
+    h1, h2 { color: #0B1F4B; }
+    code { background: #EBECF0; padding: 0.15rem 0.35rem; border-radius: 4px; }
+    a { color: #0052CC; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="nudge.html">&larr; Back to Nudge Documentation</a></p>
+    <h1>Privacy Policy — Nudge for Jira</h1>
+    <p><strong>Effective date:</strong> December 17, 2026<br />
+    <strong>Publisher:</strong> Ruben Reynders (Belgium) / Reynders Labs<br />
+    <strong>Privacy &amp; Security Contact:</strong> <a href="mailto:reynderslabs@gmail.com">reynderslabs@gmail.com</a></p>
+
+    <h2>1. Zero External Egress</h2>
+    <p>Nudge — Issue Reminders &amp; Follow-Ups for Jira runs 100% on <strong>Atlassian Forge</strong>. All reminders, runtime states, deduplication markers, and delivery logs stay inside your site's Atlassian Forge Key-Value Storage (KVS). Emails are sent exclusively through Atlassian Jira Cloud's native <code>POST /rest/api/3/issue/{issueIdOrKey}/notify</code> endpoint — zero external SMTP servers or third-party databases are used, and zero End-User Data is written to application logs.</p>
+
+    <h2>2. Data Stored, Visibility &amp; Email Delivery</h2>
+    <ul>
+      <li><strong>Reminder configurations:</strong> Issue key, project key, visibility (<code>private</code> or <code>project</code>), schedule date/time/timezone, recurrence, delivery flags, subject, optional note, and Atlassian <code>accountId</code> references. Private reminders are strictly restricted to their creator (including in delivery history and CSV export) and cannot post issue comments or notify teammates. Team reminders enforce both Jira project permissions and Issue Security Levels.</li>
+      <li><strong>Email content &amp; scheduled delivery (<code>asApp()</code>):</strong> Reminders execute via Forge's 5-minute scheduled trigger (and permission-checked Send Now actions) and send native Jira emails with <code>restrict: { permissions: [{ key: "BROWSE" }] }</code>. Emails contain the Jira issue key, issue summary, reminder subject, and optional reminder note delivered to the configured recipients. Optional follow-up comments default (fail-closed) to the JSM internal-note property (<code>sd.public.comment: { internal: true }</code>); on non-JSM projects such as Jira Software, issue comments remain visible to all users who can view that issue.</li>
+      <li><strong>Transient browse verification (<code>read:jira-user</code>):</strong> When adding custom recipients to a team reminder, Nudge queries <code>/rest/api/3/user/viewissue/search</code> solely to verify per-issue browse access. Zero user display names, emails, or avatars are persisted in Forge KVS.</li>
+      <li><strong>Delivery history logs (90-day TTL):</strong> Timestamp, project key, issue key, visibility, creator &amp; recipient <code>accountId</code> references, outcome, and status details. Filtered by Jira Issue Security visibility and automatically expired after 90 days.</li>
+    </ul>
+
+    <h2>3. GDPR &amp; Personal Data Reporting</h2>
+    <p>Nudge acts as a data processor on behalf of the Jira Cloud customer (data controller). A weekly Forge scheduled trigger polls Atlassian's Personal Data Reporting API (<code>report:personal-data</code>). Closed accounts have owned private/creator reminders disabled with note/subject wiped and ownership anonymized (<code>[deleted-user]</code>), closed custom recipients removed, and delivery audit logs scrubbed while strictly preserving original remaining 90-day TTLs.</p>
+
+    <h2>4. Deletion &amp; Contact</h2>
+    <p>Uninstalling the App revokes access immediately; Atlassian handles Forge KVS cleanup upon app removal. Contact <a href="mailto:reynderslabs@gmail.com">reynderslabs@gmail.com</a> for any privacy or security inquiry.</p>
+  </div>
+</body>
+</html>

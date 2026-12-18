@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cadence — Recurring Tasks &amp; Templates for Jira Cloud | Reynders Labs</title>
+  <style>
+    :root { --navy: #0B1F4B; --blue: #0052CC; --mint: #36B37E; --bg: #F4F5F7; --ink: #172B4D; --muted: #5E6C84; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; }
+    header { background: linear-gradient(135deg, var(--navy), var(--blue)); color: #fff; padding: 3rem 1.5rem; }
+    .wrap { max-width: 920px; margin: 0 auto; }
+    .brand { display: flex; align-items: center; gap: 1rem; }
+    .brand img { width: 64px; height: 64px; border-radius: 14px; box-shadow: 0 6px 18px rgba(0,0,0,0.25); }
+    h1 { margin: 0; font-size: 2rem; }
+    .sub { color: #DEEBFF; margin: 0.4rem 0 0; }
+    .pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
+    .pill { background: rgba(255,255,255,0.14); color: #fff; padding: 0.3rem 0.8rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
+    .pill.green { background: var(--mint); color: #06281B; }
+    main { padding: 2rem 1.5rem 4rem; }
+    .card { background: #fff; border-radius: 12px; padding: 1.75rem; margin-bottom: 1.25rem; box-shadow: 0 2px 8px rgba(9,30,66,0.08); }
+    h2 { margin-top: 0; color: var(--navy); }
+    ul { padding-left: 1.25rem; }
+    code { background: #EBECF0; padding: 0.15rem 0.4rem; border-radius: 4px; font-size: 0.9em; }
+    footer { text-align: center; color: var(--muted); font-size: 0.9rem; padding: 2rem 1rem; }
+    a { color: var(--blue); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="brand">
+        <img src="cadence-icon.png" alt="Cadence Icon" />
+        <div>
+          <h1>Cadence — Recurring Tasks &amp; Templates for Jira</h1>
+          <p class="sub">Timezone-aware recurring Jira issues, subtask blueprints &amp; pile-up control — 100% Atlassian Forge.</p>
+        </div>
+      </div>
+      <div class="pills">
+        <span class="pill green">Runs on Atlassian (Pure Forge)</span>
+        <span class="pill">Zero External Egress</span>
+        <span class="pill">DST-Safe Recurrence</span>
+        <span class="pill">WAL Crash Recovery</span>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="card">
+      <h2>Overview &amp; Documentation</h2>
+      <p>Cadence automates recurring tasks, checklists, and subtask hierarchies across Jira Cloud projects without consuming Jira Automation quotas or sending data outside Atlassian.</p>
+      <ul>
+        <li><strong>Global &amp; Project Hubs:</strong> Manage up to 100 site schedules with Dry-Run previews, Next 5 Run Date forecasts, and 90-day CSV audit logs.</li>
+        <li><strong>2-Click Issue Panel:</strong> Turn any existing Jira issue into a recurring schedule directly inside the issue view.</li>
+        <li><strong>Pile-Up Control:</strong> Skip if the previous issue is still open, hold until it reaches a Done status category, or always create.</li>
+        <li><strong>Subtask Blueprints &amp; Tokens:</strong> Spawn up to 20 subtasks automatically using dynamic tokens such as <code>{{date}}</code>, <code>{{month}}</code>, <code>{{quarter}}</code>, <code>{{week}}</code>, and <code>{{run_number}}</code>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Support, Privacy &amp; Legal</h2>
+      <ul>
+        <li><strong>Publisher:</strong> Ruben Reynders (Belgium) / Reynders Labs</li>
+        <li><strong>Support &amp; Security Contact:</strong> <a href="mailto:reynderslabs@gmail.com">reynderslabs@gmail.com</a></li>
+        <li><a href="cadence-privacy.html">Privacy Policy</a></li>
+        <li><a href="cadence-terms.html">Terms of Use (EULA)</a></li>
+      </ul>
+    </div>
+  </main>
+  <footer>&copy; 2026 Ruben Reynders / Reynders Labs (Belgium). Built on Atlassian Forge.</footer>
+</body>
+</html>
